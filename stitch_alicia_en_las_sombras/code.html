@@ -1,0 +1,451 @@
+<!DOCTYPE html><html class="dark" lang="es" style=""><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Alicia en el País de las Sombras</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Literata:ital,wght@0,200..900;1,200..900&amp;family=Cinzel+Decorative:wght@400;700;900&amp;family=IM+Fell+English:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#e6c364",
+                    "on-primary": "#690000",
+                    "on-surface": "#e5e1e7",
+                    "on-secondary-fixed-variant": "#523f63",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-background": "#e5e1e7",
+                    "surface-container-low": "#1b1b1f",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "surface-container": "#1f1f23",
+                    "on-primary-fixed": "#410000",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "secondary-fixed": "#f1daff",
+                    "surface-container-lowest": "#0e0e12",
+                    "on-secondary-fixed": "#251335",
+                    "surface": "#131317",
+                    "surface-container-highest": "#353439",
+                    "on-tertiary": "#3d2e00",
+                    "tertiary-fixed": "#ffe08f",
+                    "inverse-primary": "#b52619",
+                    "secondary-container": "#554166",
+                    "background": "#050508",
+                    "outline-variant": "#5a403c",
+                    "error": "#ffb4ab",
+                    "primary": "#ffb4a8",
+                    "inverse-on-surface": "#303034",
+                    "on-tertiary-container": "#503d00",
+                    "on-primary-container": "#ff907f",
+                    "surface-dim": "#131317",
+                    "surface-tint": "#ffb4a8",
+                    "primary-fixed": "#ffdad4",
+                    "tertiary-fixed-dim": "#e6c364",
+                    "surface-bright": "#39393d",
+                    "surface-container-high": "#2a292e",
+                    "outline": "#aa8984",
+                    "primary-container": "#8b0000",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "on-primary-fixed-variant": "#920703",
+                    "inverse-surface": "#e5e1e7",
+                    "surface-variant": "#353439",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#c8afda",
+                    "on-secondary": "#3b284b",
+                    "on-surface-variant": "#e3beb8",
+                    "secondary": "#d7bde9",
+                    "tertiary-container": "#c9a84c",
+                    "secondary-fixed-dim": "#d7bde9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1200px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["EB Garamond", "serif"],
+                    "headline-lg": ["EB Garamond", "serif"],
+                    "body-lg": ["Literata", "serif"],
+                    "label-sm": ["EB Garamond", "serif"],
+                    "body-md": ["Literata", "serif"],
+                    "cinzel": ["Cinzel Decorative", "cursive"],
+                    "fell": ["IM Fell English", "serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #050508;
+            color: #e5e1e7;
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .custom-cursor {
+            width: 24px; height: 24px;
+            border: 1px solid #8b0000;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+        .custom-cursor-dot {
+            width: 4px; height: 4px;
+            background-color: #e6c364;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-radial {
+            background: radial-gradient(circle at center, rgba(139, 0, 0, 0.25) 0%, rgba(45, 27, 61, 0.1) 40%, rgba(5, 5, 8, 1) 80%);
+        }
+
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .clock-ring {
+            box-shadow: 0 0 40px rgba(230, 195, 100, 0.1);
+        }
+
+        .fading-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #5a403c 50%, transparent 100%);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(13, 13, 21, 0.6);
+        }
+
+        .thorny-border {
+            mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+        }
+    </style>
+<style data-stitch-cursor="">*{cursor:crosshair!important}[contenteditable="true"]:focus,.cursor-text:focus{cursor:text!important}</style><style data-stitch-scroll-lock="">html,body{overflow:hidden!important}</style></head>
+<body class="font-body-md selection:bg-primary-container selection:text-primary">
+<div class="grain-overlay"></div>
+<div class="custom-cursor" id="cursor" style="left: 38px; top: 2240px; transform: translate(-50%, -50%) scale(1); background-color: transparent;"></div>
+<div class="custom-cursor-dot" id="cursor-dot" style="left: 38px; top: 2240px;"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto left-0 right-0">
+<div class="font-display-lg text-headline-lg italic text-on-surface">✦ Alicia</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#personajes">Personajes</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#galeria">Galería</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#madness">El Reloj</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#">Mundo</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-label-sm uppercase tracking-widest hover:scale-105 transition-all duration-300">
+            Entrar al Espejo
+        </button>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden hero-radial px-margin-mobile">
+<!-- SVG Thorns -->
+<div class="absolute inset-0 pointer-events-none opacity-40">
+<svg class="absolute top-0 left-0 w-64 h-64 text-outline-variant" fill="currentColor" viewBox="0 0 200 200">
+<path d="M0,0 C50,20 20,80 100,100 C80,120 20,150 0,200 Z"></path>
+</svg>
+<svg class="absolute bottom-0 right-0 w-96 h-96 text-outline-variant rotate-180" fill="currentColor" viewBox="0 0 200 200">
+<path d="M0,0 C50,20 20,80 100,100 C80,120 20,150 0,200 Z"></path>
+</svg>
+</div>
+<!-- Floating Eye -->
+<div class="absolute top-32 right-12 md:right-32 opacity-60">
+<svg class="text-tertiary animate-pulse" height="40" viewBox="0 0 60 40" width="60">
+<path d="M5,20 Q30,0 55,20 Q30,40 5,20 Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+<circle cx="30" cy="20" fill="currentColor" r="6"></circle>
+</svg>
+</div>
+<div class="z-10 space-y-8">
+<p class="font-fell text-tertiary italic text-body-lg tracking-[0.2em] opacity-80">Una historia que nunca debió contarse</p>
+<h1 class="font-cinzel text-[4rem] md:text-[8rem] font-black leading-tight text-on-surface drop-shadow-[0_0_25px_rgba(139,0,0,0.8)]">
+                Alicia en el País<br><span class="text-primary-container">de las Sombras</span>
+</h1>
+<p class="font-label-sm text-label-sm tracking-[0.5em] text-on-surface-variant uppercase">― Where madness blooms ―</p>
+<div class="flex justify-center py-8">
+<svg class="text-tertiary" height="40" viewBox="0 0 40 40" width="40">
+<rect fill="none" height="12" stroke="currentColor" stroke-width="1" transform="rotate(45 20 20)" width="12" x="14" y="14"></rect>
+</svg>
+</div>
+<button class="group relative px-12 py-5 border border-tertiary/40 overflow-hidden transition-all duration-700 hover:border-tertiary">
+<span class="relative z-10 font-label-sm text-tertiary uppercase tracking-widest group-hover:text-on-primary transition-colors">Descender al abismo</span>
+<div class="absolute inset-0 bg-tertiary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+</button>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 animate-bounce">
+<span class="material-symbols-outlined text-tertiary font-light text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Marquee Ticker 1 -->
+<section class="bg-primary-container py-4 border-y border-outline-variant/20 overflow-hidden">
+<div class="marquee-container">
+<div class="marquee-content gap-12 font-cinzel text-tertiary text-lg uppercase tracking-widest">
+<span class="">Curiosamente curioso ✦ Todos estamos locos aquí ✦ El tiempo se ha detenido ✦ Bebe el veneno ✦&nbsp;</span>
+<span class="">Curiosamente curioso ✦ Todos estamos locos aquí ✦ El tiempo se ha detenido ✦ Bebe el veneno ✦&nbsp;</span>
+<span class="">Curiosamente curioso ✦ Todos estamos locos aquí ✦ El tiempo se ha detenido ✦ Bebe el veneno ✦&nbsp;</span>
+<span class="">Curiosamente curioso ✦ Todos estamos locos aquí ✦ El tiempo se ha detenido ✦ Bebe el veneno ✦&nbsp;</span>
+</div>
+</div>
+</section>
+<!-- Quote Section -->
+<section class="py-32 bg-surface-container-lowest relative overflow-hidden flex justify-center">
+<div class="max-w-4xl px-margin-mobile text-center relative z-10">
+<span class="absolute -top-16 left-0 text-[12rem] font-fell text-primary/20 leading-none">“</span>
+<blockquote class="font-fell italic text-3xl md:text-5xl text-on-surface-variant leading-relaxed">
+                Pero yo no quiero estar entre gente loca, observó Alicia. ¡Oh! Eso no puedes evitarlo, dijo el Gato: <span class="text-tertiary">aquí todos estamos locos.</span> Yo estoy loco. Tú estás loca.
+            </blockquote>
+<p class="mt-8 font-label-sm text-tertiary tracking-[0.3em] uppercase">— El Gato de Cheshire —</p>
+</div>
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,_#2d1b3d_0%,_transparent_70%)]"></div>
+</section>
+<!-- Character Grid -->
+<section class="py-32 px-margin-desktop bg-background" id="personajes">
+<div class="flex flex-col items-center mb-24">
+<h2 class="font-cinzel text-5xl text-on-surface text-center mb-4">Los Condenados</h2>
+<div class="fading-line w-64"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Cheshire -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-tertiary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="A dark, gothic interpretation of the Cheshire Cat with glowing purple eyes and a wide, unsettling grin full of sharp teeth. The cat is partially dissolved into a swirl of obsidian-colored smoke and shadows, set against a backdrop of twisted, ancient trees in a moonlit, haunted forest. The style is somber, elegant, and macabre." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB8nSw5lXD-b64sHByhAkhZvRsZU9Jfj8rK3OIVNWBFtV5oaktBJLT1SMFkEmzHwll7IeZTRIi-VOwCYugs6uMBqX-Mb5lo_Y3gglPpBJBHyyovHMx9cKHveo6YhhcWR32HqtZcXdFzNFmwgBmXGNatO1djmRhqrQC8r4e3XchQmkZnqNCsKzTH6X4yQ_SbVEaPMd4leRiDzE7-JRDWgaCid9GkOS73wXPApWmwrnnMpdVIROplG2OrKtgwuWpIXcf3nUCukgO9sQ">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">I</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">🐈‍⬛</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-tertiary transition-colors">El Gato</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">Un espectro de sonrisas vanas.</p>
+</div>
+</div>
+<!-- Reina Roja -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-primary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="A regal and terrifying Red Queen standing in a throne room draped in heavy crimson velvet. She wears an elaborate 19th-century gothic gown with sharp, bone-like structures. Her crown is made of dark iron and thorns. The lighting is high-contrast, casting deep shadows of blood red and obsidian purple. Her expression is one of cold, ruthless authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClry8IDS1YE-N7yWWnY5QD0kD11Oz_KL1lu6nj4oZ2TZ9Wvo4suSgUFlAAy8Oob42cm6PtV6YoW5dTtStKmkaqOPVHMZgGhdYIsHfhd3KlJacixh3o4dUmdJo7izEjnGTK7QWqoKcdz4dsA4e1Ij3RdZzvXEOElRxt-ENvMz1rFSiXexAUN-deGAEpkwmseBDSCAVlmErQ2g6YOiEAbTikHMMFdYuI5Ofw1LCczixTtefV_R5Thl6wErz9rXcUcADq12lkfa5X9wM">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">II</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">👑</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-primary transition-colors">La Reina</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">Justicia dictada en sangre.</p>
+</div>
+</div>
+<!-- Sombrerero -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-tertiary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="A portrait of the Mad Hatter as a tortured Victorian aristocrat, sitting at a tea table cluttered with broken porcelain and dead flowers. He wears a tattered, tall top hat adorned with occult symbols. His eyes are wide with a frantic, hollow madness. The atmosphere is thick with dust and a golden, burnished light filtering through shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxDgzuAvdRMHohpGQSybvr41685nesL1Du3f8QmxyH1ym_KsPcJ5U_ni0DkcEj3aqXQI05owMoJqQVlB1cvM_qMSkGZzr4AXSEUiZPI5P_9wkNiU9HfEwYgarTUufcV7wzlHPtVXeeG0TvDRpK2Pq_i1VNoKuLEal9oPj4VrnLDN8FP-mVmz0orapCJ-Z8mubCEsRhxIi5NbcLrGMOGvssug7Dr7fhpkgyvnb-pEB9CRiAEnTe346XZ1Ti_A4iTFyaO5Ft01ICtvo">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">III</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">🎩</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-tertiary transition-colors">El Sombrerero</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">Atrapado en las seis de la tarde.</p>
+</div>
+</div>
+<!-- Oruga -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-secondary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="A giant, surreal caterpillar resting on a luminescent, dark blue mushroom. The caterpillar is shrouded in smoke from an ornate hookah, creating spectral shapes in the air. The scene is illuminated by bioluminescent spores and a faint purple glow. The style is ethereal and unsettling, capturing the psychedelic mystery of the character." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLt_dM2TtOitEaF5Skqvh4XrwoOW3EF_h_m9vpIM1_WI-TOtIHIGBh9KQmcQmSk_YBbuHZjW8DD-H3XU3SBip_sfHZjrel3pj6DHszFMgjDv10ZtMtTj2N-85Y9E7rj6nwAI140kIR0ugeKFHhJ1rvX82VW8rZuBY6Buos0GerEAcnhCh2-5UMymAaA16QFLihUyy47QZtf-_MHOB56bU1b_0mjSY1eSuPfQTmsE7CzTLcjX15yqx222LrcPPTXIXwfeJHNcso4xw">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">IV</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">🐛</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-secondary transition-colors">La Oruga</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">¿Quién eres tú?, susurra el humo.</p>
+</div>
+</div>
+<!-- Conejo -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-tertiary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="The White Rabbit depicted as a nervous, skeletal figure in a dusty waistcoat, clutching a large, cracked golden pocket watch. He is running through a claustrophobic hallway of mirrors. His eyes are bloodshot with anxiety. The lighting is cold and spectral, with golden accents from the clock. A sense of frantic, inescapable time dominates the image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzuaMex5JXB_oBM3G0zDBcOiHivkZJcj6eM6vl0R8HfEARSWZalSsWd-p1j3NN9DET6mzqxB97txd6kMplRgdu0kAZ_pzJxAOXIya3fXIKlRWUidwDTOGIGvpotROsvHqOEnSeGxI7wpch59JR1FvYyczXNBd3ARgjIEtGrBbcxqC9phKdvGh7YSSnBjMK2_0mXkFr7nLbQBphmsx5DFwWt3tqAjQYnpnwUPSkDdxf4XyojLAI4YmpTN5ehJgLjq-1Coq4M0Lv1OE">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">V</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">🐰</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-tertiary transition-colors">El Conejo</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">Llegas tarde al final del mundo.</p>
+</div>
+</div>
+<!-- Alicia -->
+<div class="group relative aspect-[3/4] border border-outline-variant/30 overflow-hidden hover:border-primary/50 transition-all duration-700">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000" data-alt="A dark reimagining of Alice, standing before a shattered mirror. She wears a tattered Victorian blue dress stained with ink and shadows. Her expression is one of hollow curiosity. In the shards of the mirror, twisted versions of her surroundings are visible. The aesthetic is gothic, somber, and physically layered, using a palette of deep blues and charcoal blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKDW37za9_fDIV992VYw64Eo2qhdEFPUJSU-7r-NFwHY9R0vSUJaTerTVDWtrr3ZTfg3dklK9Eu9oFY4tlkXv4uvqB3owoEqBQGb2y3rxzbgVwbY_Q1VwHkw-50FoXciJimnhScVU-B65bTShuNDGPx-4ds5Gx7VVcGPkq7eXHDMmzdSLhd2VZkRrsgg27DMq6GpT-FLS6GlL01jAxHiz0MaI8vbP5AbGMdqirc4PeHWxds1DIuQ-2URrR0ZlbIUdY7GNUk9r-k18">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-6 left-6 font-fell text-tertiary/40 text-4xl">VI</div>
+<div class="absolute bottom-8 left-8">
+<span class="text-4xl mb-2 block">🦋</span>
+<h3 class="font-cinzel text-2xl text-on-surface group-hover:text-primary transition-colors">Alicia</h3>
+<p class="font-fell italic text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500">La niña que olvidó su nombre.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dark Gallery -->
+<section class="py-32 bg-surface-container-lowest" id="galeria">
+<div class="px-margin-desktop mb-16">
+<h2 class="font-cinzel text-4xl text-tertiary">Fragmentos de Realidad</h2>
+<p class="font-fell text-on-surface-variant italic">Visiones capturadas a través del cristal roto.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 px-4">
+<div class="md:col-span-2 relative overflow-hidden group">
+<img class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A dense, haunting forest at night with gnarled, sentient-looking trees and a thick, low-lying mist of deep purple. The only light comes from distant, floating red embers. The perspective is from a low angle, making the forest feel overwhelming and labyrinthine. Minimalist yet rich in atmospheric detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg_bDanj3VQTGt8n49WRmKkpbt_pf8Qb4QhKv8ehA2ONuACQj930SbqSaUnAlFtnLe3EmJeBCjv92D2P3IZy0SGhKr4AuM5gXdjqJHK8N9YwGKmUwHBR7OO3s81NmbFj_-VuxIfISuoRKs_tpo83jIfVqiqctJRZ2iawLfd9De_XoTdAetJpAAVw9xWIWiEDvleC6aJ3kug332CdckjzefXztcF8rMvC0-q11QEovMjw4IBJkc82gfXMnX4FECRwbi7nu_rSyiaPE">
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-cinzel text-tertiary text-2xl uppercase tracking-tighter">El Bosque del Olvido</span>
+</div>
+</div>
+<div class="relative overflow-hidden group">
+<img class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A single, dark red rose bleeding ink-like black fluid onto a bed of pure white snow. The rose is surrounded by thorns that look like sharp wire. High-contrast lighting focuses on the petals. The mood is one of dark romanticism and macabre beauty, following a strict blood-red and obsidian palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcPC37JVRTg1fv-t-u6tTIwAfrnfKrN80U3LbtcitxaE8IhtJNGW-FblkAojxtIm-7Xk2YeDAZLqxH5GDHAIlrGZ2qA9zST8uT8TVmPh3llEyY58gjIahkv96xvY35AksuFd4ZyjTxfdBBnLWXlG2jyObjzegvMvhqKqxy8ag2BNV0QQ3RfXYr_j9Ct86YvULo79AJUEkxiiCUxDa7edtNq-xkoC5KRle52NHn_IW9QY0h1tSqt9tYN2mV-kyDtAQDwR3R_yDIwOI">
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-cinzel text-tertiary text-2xl uppercase tracking-tighter">Rosas Negras</span>
+</div>
+</div>
+<div class="relative overflow-hidden group">
+<img class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cluster of strange, crystalline mushrooms glowing with a faint, diseased yellow light in the dark. Tiny, spectral butterflies with ragged wings circle them. The ground is covered in aged, cracked parchment instead of soil. The atmosphere is unsettling and curious, mimicking the distorted nature of Wonderland." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzjjaTnsd6YhJ4QgAClULaCntO6Rzqe-LjImj0LAcqw89ieDkVQaV4IcxIzr3rBPHZD8JPP-Q4MxJSSLNVO9UUIoz84YMQW8NWoYF2njRUmG_J_Qs_22g-6dowQCIHwm2PZbtHF-Oc2OxGOruUOSGMkF2tqKCutMULB2fs6JkC1qjDF-Td6PBGmv0oumscSAs2pO7AtMv0itoISX6Feh4pv-pbxeHqk_iXeJUk7rl5vIbfkw6BhwHznkua5I_Ke_nqTqaFfueQKBQ">
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-cinzel text-tertiary text-2xl uppercase tracking-tighter">Hongo de Cristal</span>
+</div>
+</div>
+<div class="md:col-span-2 relative overflow-hidden group">
+<img class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A long, abandoned tea table stretching into infinity in a desolate wasteland under a blood-red sky. The table is set with mismatched, chipped china and skeletons in Victorian formal wear. A single flickering candle provides a warm, golden glow against the cold, dark environment. Cinematic and haunting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCPNIpb_M2BhFk-gBZqtAcXj6xCM80TSgigooZG-m26cPfOt1I9f4uG9VSbP2ZkTrbGYyplXsTg1qm83E-vGqS19vmUgP8N5pX8EAWIhs27VMkMx05Gczj2WRZsT-YTrnOsbGwuLjh290dexSHwTLNENNDzRXnlZYfCAp0UmRkwAQwnhdNO40VI0NojNuRp97HCpx8lVm7Ikanm59m-_WuNxDA9pgWjHnWcYuiaFTUPpTiqtxHVLFvj6-SfYVL9RCxrusIWGNmFu0">
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-cinzel text-tertiary text-2xl uppercase tracking-tighter">La Mesa Infinita</span>
+</div>
+</div>
+</div>
+</section>
+<!-- The Clock Section -->
+<section class="py-48 flex flex-col items-center justify-center bg-background relative overflow-hidden" id="madness">
+<div class="text-center mb-16 z-10">
+<h2 class="font-cinzel text-6xl text-primary mb-4">Siempre son las Seis</h2>
+<p class="font-label-sm text-tertiary uppercase tracking-[0.4em]">El tiempo es una herida abierta</p>
+</div>
+<div class="relative w-80 h-80 md:w-96 md:h-96 flex items-center justify-center">
+<!-- Decorative Clock -->
+<div class="absolute inset-0 border border-tertiary/20 rounded-full clock-ring"></div>
+<div class="absolute inset-4 border border-tertiary/40 rounded-full"></div>
+<!-- Roman Numerals -->
+<div class="absolute inset-0 flex items-center justify-center font-fell text-tertiary/30 text-2xl">
+<span class="absolute top-4">XII</span>
+<span class="absolute right-4">III</span>
+<span class="absolute bottom-4">VI</span>
+<span class="absolute left-4">IX</span>
+</div>
+<!-- Hands (Static Design Representation) -->
+<div class="relative w-full h-full animate-[spin_60s_linear_infinite]">
+<div class="absolute top-1/2 left-1/2 w-1 h-32 bg-tertiary origin-bottom -translate-x-1/2 -translate-y-full opacity-80 shadow-[0_0_10px_#e6c364]"></div>
+</div>
+<div class="relative w-full h-full absolute inset-0 animate-[spin_3600s_linear_infinite]">
+<div class="absolute top-1/2 left-1/2 w-2 h-24 bg-primary origin-bottom -translate-x-1/2 -translate-y-full opacity-60"></div>
+</div>
+<div class="w-4 h-4 bg-background border-2 border-tertiary rounded-full z-20"></div>
+<!-- Glow Pulsing -->
+<div class="absolute inset-0 rounded-full bg-tertiary/5 animate-pulse"></div>
+</div>
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+<svg class="w-full h-full" viewBox="0 0 100 100">
+<pattern height="10" id="grid" patternUnits="userSpaceOnUse" width="10">
+<path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.1"></path>
+</pattern>
+<rect fill="url(#grid)" height="100" width="100"></rect>
+</svg>
+</div>
+</section>
+<!-- Marquee Ticker 2 -->
+<section class="bg-surface py-4 border-y border-outline-variant/20 overflow-hidden rotate-1">
+<div class="marquee-container">
+<div class="marquee-content gap-12 font-fell italic text-on-surface-variant text-xl tracking-widest flex-row-reverse">
+<span class="">¿Quién eres tú? ◆ Come me ◆ Drink me ◆ ¡Que le corten la cabeza! ◆&nbsp;</span>
+<span class="">¿Quién eres tú? ◆ Come me ◆ Drink me ◆ ¡Que le corten la cabeza! ◆&nbsp;</span>
+<span class="">¿Quién eres tú? ◆ Come me ◆ Drink me ◆ ¡Que le corten la cabeza! ◆&nbsp;</span>
+<span class="">¿Quién eres tú? ◆ Come me ◆ Drink me ◆ ¡Que le corten la cabeza! ◆&nbsp;</span>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full relative overflow-hidden py-16 flex flex-col items-center justify-center gap-gutter px-margin-desktop text-center">
+<div class="font-display-lg text-headline-lg text-tertiary italic">Alicia</div>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-700 hover:tracking-widest" href="#">Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-700 hover:tracking-widest" href="#">Términos del Espejo</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-700 hover:tracking-widest" href="#">Contacto Astral</a>
+</div>
+<div class="py-8">
+<svg class="text-tertiary opacity-40 animate-pulse" height="20" viewBox="0 0 60 20" width="60">
+<path d="M0,10 Q15,0 30,10 T60,10" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant/50 max-w-sm">
+            © 1865-2024 El Reino de las Sombras. Cuidado con el Tiempo.
+        </p>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-5 pointer-events-none">
+<h2 class="font-cinzel text-[15rem] leading-none whitespace-nowrap">SHADOWLAND</h2>
+</div>
+</footer>
+<script>
+        // Custom Cursor Movement
+        const cursor = document.getElementById('cursor');
+        const dot = document.getElementById('cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+        });
+
+        // Interactive hover for cursor
+        const interactables = document.querySelectorAll('button, a, .group');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                cursor.style.backgroundColor = 'rgba(139, 0, 0, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+    </script>
+
+
+</body></html>
